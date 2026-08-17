@@ -88,7 +88,7 @@ func (s *Store) ClaimIdempotencyKey(key, woID string) (existing *domain.WorkOrde
 func (s *Store) WorkOrdersForPlan(planID string) []*domain.WorkOrder {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	out := make([]*domain.WorkOrder, len(s.workOrders))
+	var out []*domain.WorkOrder
 	for _, w := range s.workOrders {
 		if w.PlanID == planID {
 			out = append(out, w)
